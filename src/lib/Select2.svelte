@@ -35,7 +35,7 @@
   // ----- State ----- //
 
   // Tracks the pending selected index
-  let pendingSelectedValue: string | undefined = $state(selectedValue);
+  let pendingSelectedValue: string | undefined = $derived(selectedValue);
 
   // svelte-ignore non_reactive_update
   let selectElement: HTMLElement | undefined = $state(undefined);
