@@ -41,6 +41,8 @@
 
   let sliderRef: HTMLDivElement;
 
+  //TODO: pending value.
+
   export const blur = () => {
     sliderRef?.blur();
   };

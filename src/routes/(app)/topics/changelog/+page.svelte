@@ -1,6 +1,11 @@
 <div class="topic-page">
   <h1>Changelog</h1>
 
+  <h2>2.0.26</h2>
+  <ul>
+    <li>Select, Select2 - fixed bug in focus on close logic.</li>
+  </ul>
+
   <h2>2.0.25</h2>
   <ul>
     <li>Select, Select2 - fixed bug in reactive selectedValue state.</li>

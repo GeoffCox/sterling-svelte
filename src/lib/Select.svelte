@@ -32,16 +32,12 @@
 
   const popoverId = `Select-Popover-${uuid}`;
 
-  // ----- State ----- //
-
-  // Tracks the pending selected index
   let pendingSelectedValue: string | undefined = $derived(selectedValue);
 
-  // svelte-ignore non_reactive_update
   let selectRef: HTMLElement | undefined = $state(undefined);
   let listRef: List;
 
-  // ----- Reactions ----- //
+  let wasOpen = open;
 
   $effect(() => {
     pendingSelectedValue = selectedValue;
@@ -65,16 +61,12 @@
           listRef?.scrollToSelectedItem();
         }, 10);
       });
-    }
-  });
-
-  $effect(() => {
-    if (!open) {
+    } else if (wasOpen) {
       tick().then(() => selectRef?.focus());
     }
-  });
 
-  // ----- Methods ----- //
+    wasOpen = open;
+  });
 
   export const blur = () => {
     selectRef?.blur();
@@ -93,8 +85,6 @@
       listRef?.scrollToSelectedItem();
     }
   };
-
-  // ----- Event Handlers ----- //
 
   const onSelectClick: MouseEventHandler<HTMLDivElement> = (event) => {
     if (!disabled) {
