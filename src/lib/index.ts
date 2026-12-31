@@ -7,9 +7,11 @@ export { clickOutside } from './actions/clickOutside';
 export { colorScheme } from './actions/colorScheme';
 export { extraClass } from './actions/extraClass';
 export { forwardEvents } from './actions/forwardEvents';
-export { popoverHover } from './actions/popoverHover';
 export { portal } from './actions/portal';
 export { trapKeyboardFocus } from './actions/trapKeyboardFocus';
+
+// ----- attachments ----- //
+export { popoverHover } from './attachments/popoverHover';
 
 // ----- media queries ----- //
 export { prefersColorSchemeDark } from './mediaQueries/prefersColorSchemeDark';
@@ -25,7 +27,10 @@ export { LIST_CONTEXT_KEY } from './List.constants';
 export { MENU_BAR_CONTEXT_KEY } from './MenuBar.constants';
 export { MENU_ITEM_CONTEXT_KEY, MENU_ITEM_ROLES } from './MenuItem.constants';
 export { POPOVER_PLACEMENTS } from './Popover.constants';
-export { POPOVER2_FLIP_AXIS, POPOVER2_NONANTS } from './Popover2.constants';
+export {
+  POPOVER2_X_PLACEMENTS as POPOVER2_X_POSITIONS,
+  POPOVER2_Y_PLACEMENTS as POPOVER2_Y_POSITIONS
+} from './Popover2.constants';
 export { PROGRESS_ORIENTATIONS } from './Progress.constants';
 export { TAB_LIST_CONTEXT_KEY } from './TabList.constants';
 export { TEXT_AREA_RESIZES } from './TextArea.constants';
@@ -58,7 +63,7 @@ export type { MenuSeparatorProps } from './MenuSeparator.types';
 export type { PaginationProps } from './Pagination.types';
 export type { PopoverPlacement, PopoverProps } from './Popover.types';
 export type { ProgressOrientation, ProgressProps } from './Progress.types';
-export type { Popover2FlipAxis, Popover2Nonant, Popover2Props } from './Popover2.types';
+export type { Popover2PlacementX, Popover2PlacementY, Popover2Props } from './Popover2.types';
 export type { RadioProps } from './Radio.types';
 export type { RangeSliderProps } from './RangeSlider.types';
 export type { SelectProps } from './Select.types';

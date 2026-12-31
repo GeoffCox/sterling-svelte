@@ -4,10 +4,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type { Popover2Props } from './Popover2.types';
 
 export type Dropdown2Props = HTMLAttributes<HTMLDivElement> &
-  Pick<
-    Popover2Props,
-    'allowFlip' | 'anchorOrigin' | 'lightDismiss' | 'offsetX' | 'offsetY' | 'placement'
-  > & {
+  Pick<Popover2Props, 'lightDismiss' | 'offsetX' | 'offsetY' | 'placementX' | 'placementY'> & {
     disabled?: boolean | null | undefined;
     icon?: Snippet;
     onOpen?: (open: boolean | null | undefined) => void;

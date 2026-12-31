@@ -1,20 +1,22 @@
 import type { HTMLAttributes } from 'svelte/elements';
-import type { POPOVER2_FLIP_AXIS, POPOVER2_NONANTS } from './Popover2.constants';
+import type {
+  POPOVER2_DISMISS_TYPES,
+  POPOVER2_X_PLACEMENTS,
+  POPOVER2_Y_PLACEMENTS
+} from './Popover2.constants';
 
-type Popover2NonantTuple = typeof POPOVER2_NONANTS;
-export type Popover2Nonant = Popover2NonantTuple[number];
+type Popover2PlacementXTuple = typeof POPOVER2_X_PLACEMENTS;
+export type Popover2PlacementX = Popover2PlacementXTuple[number];
 
-type Popover2FlipAxisTuple = typeof POPOVER2_FLIP_AXIS;
-export type Popover2FlipAxis = Popover2FlipAxisTuple[number];
+type Popover2PlacementYTuple = typeof POPOVER2_Y_PLACEMENTS;
+export type Popover2PlacementY = Popover2PlacementYTuple[number];
 
 export type Popover2Props = HTMLAttributes<HTMLDivElement> & {
-  allowFlip?: Popover2FlipAxis;
   anchor?: HTMLElement | null;
-  anchorOrigin?: Popover2Nonant;
   invoker?: HTMLElement | null;
-  lightDismiss?: boolean | null;
   offsetX?: number;
   offsetY?: number;
   open?: boolean | null;
-  placement?: 'auto' | Popover2Nonant;
+  placementX?: Popover2PlacementX;
+  placementY?: Popover2PlacementY;
 };

@@ -3,8 +3,6 @@
 <script lang="ts">
   import Autocomplete2 from '$lib/Autocomplete2.svelte';
   import Checkbox from '$lib/Checkbox.svelte';
-  import Input from '$lib/Input.svelte';
-  import { default as Label, default as LabelBox } from '$lib/Label.svelte';
   import VariantInput from '../../_shared/ClassInput.svelte';
   import { countries } from '../../_shared/sampleData/countries';
   import Playground from '../Playground.svelte';

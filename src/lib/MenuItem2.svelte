@@ -423,8 +423,8 @@
     <Popover2
       id={popoverId}
       anchor={menuItemElement}
-      anchorOrigin={menuItemContext.isMenuBarItem ? 'bottom-left' : 'right'}
-      placement={menuItemContext.isMenuBarItem ? 'bottom-right' : 'right'}
+      placementX={menuItemContext.isMenuBarItem ? 'left-inside' : 'right'}
+      placementY={menuItemContext.isMenuBarItem ? 'bottom' : 'top-inside'}
       bind:open
     >
       <Menu bind:this={menuRef} id={menuId} class={menuClass}>

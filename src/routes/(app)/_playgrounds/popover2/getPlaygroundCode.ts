@@ -1,12 +1,12 @@
-import type { Popover2Nonant } from '$lib';
+import type { Popover2PlacementX, Popover2PlacementY } from '$lib/Popover2.types';
 
 export const getPlaygroundCode = (props: {
   _class: string;
-  lightDismiss?: boolean;
+  popoverType: string;
   offsetX: number;
   offsetY: number;
-  placement: Popover2Nonant;
-  anchorOrigin: 'auto' | Popover2Nonant;
+  placementX: Popover2PlacementX;
+  placementY: Popover2PlacementY;
   text: string;
 }) => {
   const propList: string[] = [];
@@ -19,21 +19,16 @@ export const getPlaygroundCode = (props: {
 
   propList.push(`{anchor}`);
 
-  if (props.anchorOrigin && props.anchorOrigin !== 'auto') {
-    propList.push(`anchorOrigin="${props.anchorOrigin}"`);
-  }
-  if (!props.lightDismiss) {
-    propList.push(`lightDismiss="false"`);
-  }
+  propList.push(`popover="${props.popoverType}"`);
+
   if (props.offsetX !== undefined) {
     propList.push(`offsetX="${props.offsetX}"`);
   }
   if (props.offsetY !== undefined) {
     propList.push(`offsetY="${props.offsetY}"`);
   }
-  if (props.placement) {
-    propList.push(`placement="${props.placement}"`);
-  }
+  propList.push(`placementX="${props.placementX}"`);
+  propList.push(`placementY="${props.placementY}"`);
 
   const propsText = propList.length > 0 ? `${propList.join(' ')}` : '';
 

@@ -1,12 +1,9 @@
 import type { ButtonProps } from './Button.types';
 import type { Snippet } from 'svelte';
-import type { Popover2Nonant, Popover2Props } from './Popover2.types';
+import type { Popover2Props } from './Popover2.types';
 
 export type MenuButton2Props = ButtonProps &
-  Pick<
-    Popover2Props,
-    'allowFlip' | 'anchorOrigin' | 'lightDismiss' | 'offsetX' | 'offsetY' | 'placement'
-  > & {
+  Pick<Popover2Props, 'lightDismiss' | 'offsetX' | 'offsetY' | 'placementX' | 'placementY'> & {
     items: Snippet;
     menuClass?: string;
     onOpen?: (value: string) => void;

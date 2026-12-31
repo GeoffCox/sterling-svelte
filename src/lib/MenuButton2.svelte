@@ -15,8 +15,6 @@
   const popoverId = `MenuButtonPopover-${uuid}`;
 
   let {
-    allowFlip = 'both',
-    anchorOrigin = 'bottom-left',
     children,
     class: _class,
     items,
@@ -25,10 +23,11 @@
     offsetX,
     offsetY,
     open = $bindable(false),
+    placementX = 'left-inside',
+    placementY = 'bottom',
     onClose,
     onOpen,
     onSelect,
-    placement = 'bottom-right',
     value,
     ...rest
   }: MenuButton2Props = $props();
@@ -122,16 +121,7 @@
   {@render children?.()}
 </Button>
 
-<Popover2
-  id={popoverId}
-  {allowFlip}
-  {anchorOrigin}
-  {lightDismiss}
-  {offsetX}
-  {offsetY}
-  bind:open
-  {placement}
->
+<Popover2 id={popoverId} {lightDismiss} {offsetX} {offsetY} bind:open {placementX} {placementY}>
   <Menu bind:this={menuRef} id={menuId} class={menuClass}>
     {@render items?.()}
   </Menu>

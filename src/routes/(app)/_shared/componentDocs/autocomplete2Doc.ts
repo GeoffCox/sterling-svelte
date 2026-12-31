@@ -6,9 +6,9 @@ export const autocomplete2Doc: ComponentDoc = {
   name: 'Autocomplete2',
   description: 'An Input providing a popover list of suggestions as the user types.',
   comments: [
-    'Autocomplete2 uses Popover2.',
     'HTMLInputElement props are forwarded to the Input component.',
-    makeExtendsComment('HTMLInputElement')
+    makeExtendsComment('HTMLInputElement'),
+    makeExtendsComment('Popover2')
   ],
   props: [
     {
@@ -33,13 +33,15 @@ The default filter is a case-insensitive substring match.`
   ],
   anatomy: `<div class="sterling-autocomplete-2">
   <Input />
-  <Popover>
+  <Popover2>
     <div class="sterling-autocomplete-2-content">
-      <List class="composed">
-        <!-- <ListItem> ... -->
+      <List>
+        <ListItem />
+        <ListItem />
+        <ListItem />
       </List>
     </div>
-  </Popover>
+  </Popover2>
 </div>
 `,
   usage: Autocomplete2Playground

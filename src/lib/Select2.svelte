@@ -216,8 +216,8 @@
 
 <Popover2
   id={popoverId}
-  anchorOrigin="bottom-left"
-  placement="bottom-right"
+  placementX="left-inside"
+  placementY="bottom"
   anchor={selectElement}
   invoker={selectElement}
   bind:open

@@ -6,9 +6,7 @@
   import Input from '$lib/Input.svelte';
   import Label from '$lib/Label.svelte';
   import ListItem from '$lib/ListItem.svelte';
-  import { POPOVER2_FLIP_AXIS, POPOVER2_NONANTS } from '$lib';
   import Popover2 from '$lib/Popover2.svelte';
-  import { type Popover2FlipAxis, type Popover2Nonant } from '$lib';
   import Select from '$lib/Select.svelte';
   import Slider from '$lib/Slider.svelte';
   import { onMount } from 'svelte';
@@ -16,19 +14,24 @@
   import Playground from '../Playground.svelte';
   import { getPlaygroundCode } from './getPlaygroundCode';
   import Radio from '$lib/Radio.svelte';
+  import { POPOVER2_X_PLACEMENTS, POPOVER2_Y_PLACEMENTS } from '$lib/Popover2.constants';
+  import type { Popover2PlacementX, Popover2PlacementY } from '$lib/Popover2.types';
+  import { popoverHover } from '$lib';
+  import type { HTMLAttributes } from 'svelte/elements';
 
-  const ANCHOR_ORIGIN_NONANTS = POPOVER2_NONANTS;
-  const PLACEMENT_NONANTS = ['auto', ...POPOVER2_NONANTS];
+  const POPOVER_TYPES = ['auto', 'manual', 'hint'];
+  type PopoverType = HTMLAttributes<HTMLDivElement>['popover'];
 
   let _class = $state('');
-  let allowFlip = $state<Popover2FlipAxis>('both');
-  let anchorOrigin: Popover2Nonant = $state('top-left');
-  let lightDismiss = $state(false);
+  let popoverType = $state<PopoverType>('auto');
   let offsetX = $state(0);
   let offsetY = $state(0);
   let open = $state(false);
-  let placement: 'auto' | Popover2Nonant = $state('auto');
+  let placementX: Popover2PlacementX = $state('left');
+  let placementY: Popover2PlacementY = $state('top');
   let text = $state('sterling-svelte');
+  let openOnHover = $state(false);
+  let hoverDelayMilliseconds = $state(1000);
 
   let anchorElement = $state<HTMLDivElement | undefined>();
   let toggleButtonElement = $state<HTMLButtonElement | undefined | null>();
@@ -38,11 +41,11 @@
   let code = $derived(
     getPlaygroundCode({
       _class,
-      anchorOrigin,
-      lightDismiss,
+      popoverType: popoverType as string,
       offsetX,
       offsetY,
-      placement,
+      placementX,
+      placementY,
       text
     })
   );
@@ -55,20 +58,29 @@
 <Playground {code}>
   {#snippet component()}
     <div class="container">
-      <div class="anchor" bind:this={anchorElement}>(anchor div)</div>
+      {#if openOnHover}
+        <div
+          class="anchor"
+          bind:this={anchorElement}
+          {@attach popoverHover('PlaygroundPopover', hoverDelayMilliseconds)}
+        >
+          (anchor div)
+        </div>
+      {:else}
+        <div class="anchor" bind:this={anchorElement}>(anchor div)</div>
+      {/if}
       <Button id="PopoverToggleButton" popovertarget="PlaygroundPopover">Show/Hide Popover</Button>
       <Popover2
         class={_class}
         id="PlaygroundPopover"
         anchor={anchorTo === 'anchor' ? anchorElement : undefined}
         invoker={anchorTo === 'invoker' ? toggleButtonElement : undefined}
-        {allowFlip}
-        {anchorOrigin}
-        {lightDismiss}
+        popover={popoverType}
         {offsetX}
         {offsetY}
         bind:open
-        {placement}
+        {placementX}
+        {placementY}
       >
         <div class="popover-text">{text}</div>
       </Popover2>
@@ -76,23 +88,31 @@
   {/snippet}
   {#snippet props()}
     <Checkbox bind:checked={open} disabled={anchorTo === 'popovertarget'}>open</Checkbox>
-    <Checkbox bind:checked={lightDismiss}>lightDismiss</Checkbox>
-    <Label text="anchorOrigin">
-      <Select bind:selectedValue={anchorOrigin}>
-        {#each ANCHOR_ORIGIN_NONANTS as anchorOriginItem (anchorOriginItem)}
-          <ListItem value={anchorOriginItem}>{anchorOriginItem}</ListItem>
+    <Label text="popover">
+      <Select
+        bind:selectedValue={() => popoverType as string, (v) => (popoverType = v as PopoverType)}
+      >
+        {#each POPOVER_TYPES as item (item)}
+          <ListItem value={item}>{item}</ListItem>
         {/each}
       </Select>
     </Label>
-    <Label text="placement">
-      <Select bind:selectedValue={placement}>
-        {#each PLACEMENT_NONANTS as placementItem (placementItem)}
-          <ListItem value={placementItem}>{placementItem}</ListItem>
+    <Label text="placementX">
+      <Select bind:selectedValue={placementX}>
+        {#each POPOVER2_X_PLACEMENTS as positionItem (positionItem)}
+          <ListItem value={positionItem}>{positionItem}</ListItem>
+        {/each}
+      </Select>
+    </Label>
+    <Label text="placementY">
+      <Select bind:selectedValue={placementY}>
+        {#each POPOVER2_Y_PLACEMENTS as positionItem (positionItem)}
+          <ListItem value={positionItem}>{positionItem}</ListItem>
         {/each}
       </Select>
     </Label>
     <div class="offset-sliders">
-      <Label class="slider-label" text="horizontalOffset" for="HorizontalOffsetSlider" />
+      <Label class="slider-label" text="offsetX" for="HorizontalOffsetSlider" />
       <div class="slider">
         <Slider
           id="HorizontalOffsetSlider"
@@ -103,20 +123,13 @@
         />
         <div>{offsetX}</div>
       </div>
-      <Label class="slider-label" text="verticalOffset" for="VerticalOffsetSlider" />
+      <Label class="slider-label" text="offsetY" for="VerticalOffsetSlider" />
       <div class="slider">
         <Slider id="VerticalOffsetSlider" min={-100} max={100} precision={0} bind:value={offsetY} />
         <div>{offsetY}</div>
       </div>
     </div>
-    <Label text="allowFlip">
-      <Select bind:selectedValue={allowFlip}>
-        {#each POPOVER2_FLIP_AXIS as flipAxis (flipAxis)}
-          <ListItem value={flipAxis}>{flipAxis}</ListItem>
-        {/each}
-      </Select>
-    </Label>
-    <VariantInput bind:class={_class} sterlingClasses={['callout']} />
+    <VariantInput bind:class={_class} sterlingClasses={[]} />
   {/snippet}
   {#snippet tweaks()}
     <Label class="vertical" text="Anchor to">
@@ -133,6 +146,20 @@
     <Label text="popover (text)">
       <Input bind:value={text} />
     </Label>
+    <Checkbox bind:checked={openOnHover}>Open on hover (popoverHover attachment)</Checkbox>
+    <div class="offset-sliders">
+      <Label class="slider-label" text="Hover delay (ms)" for="HoverDelaySlider" />
+      <div class="slider">
+        <Slider
+          id="HoverDelaySlider"
+          min={0}
+          max={3000}
+          precision={0}
+          bind:value={hoverDelayMilliseconds}
+        />
+        <div>{hoverDelayMilliseconds}</div>
+      </div>
+    </div>
   {/snippet}
 </Playground>
 
@@ -149,8 +176,8 @@
     margin: 100px;
     padding: 1em;
     background-color: var(--stsv-common__background-color--secondary);
-    width: 300px;
-    height: 150px;
+    min-width: 300px;
+    min-height: 150px;
     display: grid;
     place-items: center;
     align-items: center;
@@ -160,7 +187,6 @@
     color: var(--stsv-common__color);
     padding: 0.25em;
     height: fit-content;
-    width: 150px;
     justify-items: center;
     align-items: center;
     text-align: center;

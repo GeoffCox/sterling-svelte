@@ -6,25 +6,11 @@ export const menuButton2Doc: ComponentDoc = {
   name: 'MenuButton2',
   description: 'A button that opens and closes a menu.',
   comments: [
-    'MenuButton2 uses Popover2',
     makeExtendsComment('Button'),
-    makeExtendsComment('HTMLButtonElement')
+    makeExtendsComment('HTMLButtonElement'),
+    makeExtendsComment('Popover2')
   ],
   props: [
-    {
-      name: 'allowFlip',
-      type: 'Popover2FlipAxis | undefined',
-      default: 'undefined',
-      comment:
-        'Which axis/axes allow the menu to flip to the other side when there is not enough space.'
-    },
-    {
-      name: 'anchorOrigin',
-      type: 'Popover2Nonant | undefined',
-      default: "'bottom-left'",
-      comment:
-        'The point in a 3x3 grid on the anchor that should be used as the origin for the menu.'
-    },
     {
       name: 'items',
       type: 'Snippet | undefined',
@@ -43,18 +29,6 @@ export const menuButton2Doc: ComponentDoc = {
       type: 'string',
       default: "''",
       comment: 'Additional class names to apply to the menu.'
-    },
-    {
-      name: 'offsetX',
-      type: 'number',
-      default: '0',
-      comment: 'The how many pixels to move the menu left (negative) or right (positive).'
-    },
-    {
-      name: 'offsetY',
-      type: 'number',
-      default: '0',
-      comment: 'The how many pixels to move the menu up (negative) or down (positive).'
     },
     {
       name: 'open',
@@ -79,13 +53,6 @@ export const menuButton2Doc: ComponentDoc = {
       comment: 'Called when a descendant menu item is selected.'
     },
     {
-      name: 'placement',
-      type: "'auto'| Popover2Nonant | undefined",
-      default: "'bottom-right'",
-      comment:
-        "How the menu should be positioned relative to the anchor point. When 'auto', placement follows anchorOrigin."
-    },
-    {
       name: 'value',
       type: 'string',
       default: 'undefined',
@@ -96,11 +63,11 @@ export const menuButton2Doc: ComponentDoc = {
   {@render children()}
 </Button>
 
-<Popover>
+<Popover2>
   <Menu class={menuClass}>
     {@render items()}
   </Menu>
-</Popover>
+</Popover2>
 `,
   usage: MenuButton2Playground
 };

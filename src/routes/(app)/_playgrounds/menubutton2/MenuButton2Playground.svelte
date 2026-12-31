@@ -3,7 +3,6 @@
 <script lang="ts">
   import Checkbox from '$lib/Checkbox.svelte';
   import MenuButton2 from '$lib/MenuButton2.svelte';
-  import MenuItem from '$lib/MenuItem.svelte';
   import MenuItem2 from '$lib/MenuItem2.svelte';
   import MenuSeparator from '$lib/MenuSeparator.svelte';
   import VariantInput from '../../_shared/ClassInput.svelte';

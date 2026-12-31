@@ -17,7 +17,7 @@
     KeyboardEventHandler
   } from 'svelte/elements';
   import type { AutocompleteProps } from './Autocomplete.types';
-  import { List, Input, Popover, ListItem } from '$lib';
+  import { List, Input, ListItem } from '$lib';
   import Popover2 from './Popover2.svelte';
 
   const uuid = $props.id();
@@ -38,6 +38,10 @@
   let open = $state(false);
   let filteredValues = $derived(filter(values, inputValue));
   let selectedListValue: string | undefined = $state();
+
+  let longestItemCharacters = $derived(values.reduce((prev, cur) => Math.max(prev, cur.length), 0));
+  let longestItemCssVar = $derived(`--longest-item-characters:${longestItemCharacters};`);
+  let autocompleteStyle = $derived(`${longestItemCssVar}`);
 
   // if the filters items do not include the selectedValue, clear it
   $effect(() => {
@@ -123,7 +127,7 @@
   };
 </script>
 
-<div class="sterling-autocomplete-2" bind:this={autocompleteDiv}>
+<div class="sterling-autocomplete-2" bind:this={autocompleteDiv} style={autocompleteStyle}>
   <Input
     bind:value={inputValue}
     {...rest}
@@ -134,11 +138,11 @@
   />
   <Popover2
     id={popoverId}
-    bind:open
-    anchorOrigin="bottom-left"
-    lightDismiss={false}
-    placement="bottom-right"
     anchor={autocompleteDiv}
+    lightDismiss={false}
+    bind:open
+    placementX="left-inside"
+    placementY="bottom"
   >
     <div bind:this={contentDiv} class="sterling-autocomplete-2-content">
       <List bind:this={list} bind:selectedValue={selectedListValue} class="composed">

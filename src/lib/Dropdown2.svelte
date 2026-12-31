@@ -11,8 +11,6 @@
   const popoverId = `Dropdown-Popover-${uuid}`;
 
   let {
-    allowFlip = 'both',
-    anchorOrigin = 'bottom-left',
     class: _class,
     children,
     disabled = false,
@@ -22,7 +20,8 @@
     onOpen,
     offsetX,
     offsetY,
-    placement = 'bottom-right',
+    placementX = 'right-inside',
+    placementY = 'bottom',
     value,
     ...rest
   }: Dropdown2Props = $props();
@@ -108,14 +107,13 @@
 
 <Popover2
   id={popoverId}
-  {allowFlip}
   anchor={dropdownElement}
-  {anchorOrigin}
   {lightDismiss}
   {offsetX}
   {offsetY}
   bind:open
-  {placement}
+  {placementX}
+  {placementY}
 >
   <div class={['sterling-dropdown-2-content', _class]}>
     {@render children?.()}

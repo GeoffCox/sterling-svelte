@@ -8,17 +8,9 @@ export const popover2Doc: ComponentDoc = {
   comments: [
     'Uses the w3c standard Popover API to place the popover on the top layer.',
     'This component manages CSS anchor-name and position-anchor properties to connect the specified anchor to the popover.',
-    'The position-try CSS for popovers does not currently work so this component implement position flipping.',
     makeExtendsComment('HTMLDivElement')
   ],
   props: [
-    {
-      name: 'allowFlip',
-      type: 'Popover2FlipAxis | undefined',
-      default: "'both'",
-      comment:
-        'Which axis/axes allow the popover to flip to the other side when there is not enough space.'
-    },
     {
       name: 'anchor',
       type: 'HTMLElement | null | undefined',
@@ -26,25 +18,11 @@ export const popover2Doc: ComponentDoc = {
       comment: 'The element the popover uses to position itself.'
     },
     {
-      name: 'anchorOrigin',
-      type: 'Popover2Nonant | undefined',
-      default: "'auto'",
-      comment:
-        'The point in a 3x3 grid on the anchor that should be used as the origin for the popover.'
-    },
-    {
       name: 'invoker',
       type: 'HTMLElement | null | undefined',
       default: 'undefined',
       comment:
         'The element that controls opening/closing the popover. If the anchor is not specified, the invoker is used as the anchor.'
-    },
-    {
-      name: 'lightDismiss',
-      type: 'boolean | null | undefined',
-      default: 'true',
-      comment:
-        'When true, this popover closes when another element is clicked or focused. Also closes when another popover opens.'
     },
     {
       name: 'offsetX',
@@ -66,30 +44,39 @@ export const popover2Doc: ComponentDoc = {
       comment: 'When true, the popover is open and visible.'
     },
     {
-      name: 'placement',
-      type: "'auto'| Popover2Nonant | undefined",
-      default: "'center'",
+      name: 'placementX',
+      type: 'Popover2PlacementX | undefined',
+      default: "'left'",
+      comment: 'How the popover should be placed horizontally relative to the anchor point.'
+    },
+    {
+      name: 'placementY',
+      type: 'Popover2PlacementY | undefined',
+      default: "'left'",
+      comment: 'How the popover should be placed vertically relative to the anchor point.'
+    },
+    {
+      name: 'popover',
+      type: "'auto' | 'manual' | 'hint' | null | undefined",
+      default: 'auto',
       comment:
-        "How the popover should be positioned relative to the anchor point. When 'auto', placement follows anchorOrigin."
+        "The popover attribute from the Popover API. Use 'auto' for light dismiss. Use 'hint' for tool tips."
     }
   ],
   types: [
     {
-      name: 'Popover2Nonant',
-      definition:
-        "'top-left' | 'top' | 'top-right' | 'left' | 'center' | 'right' | 'bottom-left' | 'bottom' | 'bottom-right'",
-      comment: 'A nonant is like quadrant but 3x3 rather than 2x2.'
+      name: 'Popover2PlacementX',
+      definition: "'left | 'left-inside' | 'center' | 'stretch' | 'right-inside' | 'right'"
     },
     {
-      name: 'Popover2FlipAxis',
-      definition: "'none' | 'x' | 'y' | 'both'"
+      name: 'Popover2PlacementY',
+      definition: "'top' | 'top-inside' | 'center' | 'stretch' | 'bottom-inside' | 'bottom'"
     }
   ],
   anatomy: `<div 
-  class="sterling-popover-2 light-dismiss has-anchor-ident"
-  style="--anchor-ident:anchor-123 --offset-x:calc(0% + 15px); --offset-y:calc(0% + 0px);"
-  data-placement="top-left"
-  data-anchor-origin="top-left"
+  class="sterling-popover-2"
+  data-placement-x="left"
+  data-placement-y="top"
   popover="auto">
     <div class="content">
       {@render children?.()}
