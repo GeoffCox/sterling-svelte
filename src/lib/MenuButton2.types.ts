@@ -3,7 +3,7 @@ import type { Snippet } from 'svelte';
 import type { Popover2Props } from './Popover2.types';
 
 export type MenuButton2Props = ButtonProps &
-  Pick<Popover2Props, 'lightDismiss' | 'offsetX' | 'offsetY' | 'placementX' | 'placementY'> & {
+  Pick<Popover2Props, 'offsetX' | 'offsetY' | 'placementX' | 'placementY'> & {
     items: Snippet;
     menuClass?: string;
     onOpen?: (value: string) => void;

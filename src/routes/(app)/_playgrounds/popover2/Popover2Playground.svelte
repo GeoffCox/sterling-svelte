@@ -146,7 +146,9 @@
     <Label text="popover (text)">
       <Input bind:value={text} />
     </Label>
-    <Checkbox bind:checked={openOnHover}>Open on hover (popoverHover attachment)</Checkbox>
+    <Checkbox bind:checked={openOnHover}
+      >Open on anchor div hover (popoverHover attachment)</Checkbox
+    >
     <div class="offset-sliders">
       <Label class="slider-label" text="Hover delay (ms)" for="HoverDelaySlider" />
       <div class="slider">

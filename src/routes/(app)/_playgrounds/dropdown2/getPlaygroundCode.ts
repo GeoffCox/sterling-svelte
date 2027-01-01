@@ -1,6 +1,6 @@
 export const getPlaygroundCode = (props: {
   disabled?: boolean | null | undefined;
-  lightDismiss?: boolean | null | undefined;
+  popoverType: string;
   _class?: string;
 }) => {
   const propList: string[] = [];
@@ -11,9 +11,8 @@ export const getPlaygroundCode = (props: {
   if (props.disabled) {
     propList.push(`disabled`);
   }
-  if (props.lightDismiss !== true) {
-    propList.push(`lightDismiss={${props.lightDismiss}}`);
-  }
+
+  propList.push(`popover="${props.popoverType}"`);
 
   propList.push('bind:open');
 

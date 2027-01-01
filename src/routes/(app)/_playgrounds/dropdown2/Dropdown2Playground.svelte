@@ -1,27 +1,32 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
-  import { Dropdown2 } from '$lib';
+  import { Dropdown2, ListItem, Select } from '$lib';
   import Checkbox from '$lib/Checkbox.svelte';
   import Label from '$lib/Label.svelte';
   import Slider from '$lib/Slider.svelte';
   import Switch from '$lib/Switch.svelte';
+  import type { HTMLAttributes } from 'svelte/elements';
   import VariantInput from '../../_shared/ClassInput.svelte';
   import Playground from '../Playground.svelte';
   import AnimatedProgress from './AnimatedProgress.svelte';
   import { getPlaygroundCode } from './getPlaygroundCode';
 
-  let _class = $state('');
+  const POPOVER_TYPES = ['auto', 'manual'];
+  type PopoverType = HTMLAttributes<HTMLDivElement>['popover'];
 
+  let _class = $state('');
+  let popoverType = $state<PopoverType>('auto');
   let disabled: boolean | null | undefined = $state(false);
-  let lightDismiss = $state(true);
   let open: boolean | null | undefined = $state(false);
   let progress = $state(50);
   let animate = $state(false);
   let reverse = $state(false);
   let speed = $state(75);
 
-  let code = $derived(getPlaygroundCode({ disabled, lightDismiss, _class: _class }));
+  let code = $derived(
+    getPlaygroundCode({ disabled, popoverType: popoverType as string, _class: _class })
+  );
 </script>
 
 <Playground {code}>
@@ -29,8 +34,8 @@
     <Dropdown2
       class={_class}
       {disabled}
-      {lightDismiss}
       bind:open
+      popover={popoverType}
       onOpen={(value) => console.log(`<Dropdown2> onOpen value:${value}`)}
     >
       {#snippet value()}
@@ -51,7 +56,15 @@
   {/snippet}
   {#snippet props()}
     <Checkbox bind:checked={disabled}>disabled</Checkbox>
-    <Checkbox bind:checked={lightDismiss}>lightDismiss</Checkbox>
+    <Label text="popover">
+      <Select
+        bind:selectedValue={() => popoverType as string, (v) => (popoverType = v as PopoverType)}
+      >
+        {#each POPOVER_TYPES as item (item)}
+          <ListItem value={item}>{item}</ListItem>
+        {/each}
+      </Select>
+    </Label>
     <VariantInput bind:class={_class} />
   {/snippet}
 </Playground>

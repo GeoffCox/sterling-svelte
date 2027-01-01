@@ -18,7 +18,6 @@
     children,
     class: _class,
     items,
-    lightDismiss = true,
     menuClass,
     offsetX,
     offsetY,
@@ -59,7 +58,9 @@
   $effect(() => {
     if (open) {
       openValues = openValues.length > 0 ? openValues : ['menu-button'];
-      menuRef?.focusFirstMenuItem();
+      if (openValues.length === 1) {
+        menuRef?.focusFirstMenuItem();
+      }
     } else {
       openValues = openValues.length === 0 ? openValues : [];
     }
@@ -121,7 +122,7 @@
   {@render children?.()}
 </Button>
 
-<Popover2 id={popoverId} {lightDismiss} {offsetX} {offsetY} bind:open {placementX} {placementY}>
+<Popover2 id={popoverId} {offsetX} {offsetY} bind:open {placementX} {placementY}>
   <Menu bind:this={menuRef} id={menuId} class={menuClass}>
     {@render items?.()}
   </Menu>

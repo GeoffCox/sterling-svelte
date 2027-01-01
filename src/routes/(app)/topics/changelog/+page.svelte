@@ -1,6 +1,15 @@
 <div class="topic-page">
   <h1>Changelog</h1>
 
+  <h2>2.0.27</h2>
+
+  <ul>
+    <li>
+      Popover2 et al. - refactor for Popover API compatible positioning. Breaking changes in preview
+      components.
+    </li>
+  </ul>
+
   <h2>2.0.26</h2>
   <ul>
     <li>Select, Select2 - fixed bug in focus on close logic.</li>

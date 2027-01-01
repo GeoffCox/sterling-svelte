@@ -91,8 +91,8 @@
         { name: 'MenuButton2', url: '/components/menubutton2' },
         { name: 'MenuItem2', url: '/components/menuitem2' },
         { name: 'Popover2', url: '/components/popover2' },
-        { name: 'Popover2/Callout', url: '/components/callout2' },
-        { name: 'Popover2/Tooltip', url: '/components/tooltip2' },
+        { name: 'Callout2', url: '/components/callout2' },
+        { name: 'Tooltip2', url: '/components/tooltip2' },
         { name: 'Select2', url: '/components/select2' }
       ]
     },
@@ -100,6 +100,7 @@
       name: 'INFRASTRUCTURE',
       items: [
         { name: 'Actions', url: '/topics/actions' },
+        { name: 'Attachments', url: '/topics/attachments' },
         { name: 'Media Queries', url: '/topics/mediaqueries' }
       ]
     }

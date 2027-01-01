@@ -15,7 +15,6 @@
     children,
     disabled = false,
     icon,
-    lightDismiss = true,
     open = $bindable(false),
     onOpen,
     offsetX,
@@ -107,13 +106,13 @@
 
 <Popover2
   id={popoverId}
+  {...rest}
   anchor={dropdownElement}
-  {lightDismiss}
   {offsetX}
   {offsetY}
-  bind:open
   {placementX}
   {placementY}
+  bind:open
 >
   <div class={['sterling-dropdown-2-content', _class]}>
     {@render children?.()}

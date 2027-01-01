@@ -139,10 +139,10 @@
   <Popover2
     id={popoverId}
     anchor={autocompleteDiv}
-    lightDismiss={false}
     bind:open
     placementX="left-inside"
     placementY="bottom"
+    popover="manual"
   >
     <div bind:this={contentDiv} class="sterling-autocomplete-2-content">
       <List bind:this={list} bind:selectedValue={selectedListValue} class="composed">
