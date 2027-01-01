@@ -17,7 +17,7 @@ A hierarchy of items (a.k.a. nodes)
 - Nodes with children can be expanded or collapsed.
 - The previous/next visible node can be selected with the up/down arrow keys.
 - A node can be expanded/collapsed with the right/left arrow keys.
-- If the node is already collpased, the left arrow key navigates to the previous node.
+- If the node is already collapsed, the left arrow key navigates to the previous node.
 - The tree can have a label to identify its contents.
 
 ## Anatomy
